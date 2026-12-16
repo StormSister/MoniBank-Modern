@@ -45,6 +45,13 @@ jobs:
           cache-from: type=gha,scope=modern-backend
           cache-to: type=gha,mode=max,scope=modern-backend
       - name: Build, test and publish Modern frontend
+        run: |
+          docker buildx imagetools create \
+            -t ${{ steps.registry.outputs.prefix }}/monibank-modern-backend:latest \
+            ${{ steps.registry.outputs.prefix }}/monibank-modern-backend:sha-${{ github.sha }}
+          docker buildx imagetools create \
+            -t ${{ steps.registry.outputs.prefix }}/monibank-modern-frontend:latest \
+            ${{ steps.registry.outputs.prefix }}/monibank-modern-frontend:sha-${{ github.sha }}
         uses: docker/build-push-action@v6
         with:
           context: ./monibank-frontend
