@@ -1,0 +1,51 @@
+name: monibank-modern
+
+services:
+  backend:
+    image: ${MONIBANK_MODERN_REGISTRY:-ghcr.io/stormsister}/monibank-modern-backend:${MONIBANK_MODERN_IMAGE_TAG:?Set the shared sha-commit image tag}
+    container_name: monibank-modern-backend
+    restart: unless-stopped
+    init: true
+    env_file:
+      - /srv/monibank-modern/config/backend.env
+    environment:
+      SERVER_ADDRESS: "0.0.0.0"
+      MODERN_BACKEND_PORT: "8081"
+      # Initially enforced false here, overriding backend.env. Enable only
+      # after the operator access and retry/reconciliation design is reviewed.
+      MONIBANK_ZOS_WRITES_ENABLED: "false"
+    volumes:
+      - type: bind
+        source: /srv/monibank-modern/config/monibank-ca.cer
+        target: /run/monibank/monibank-ca.cer
+        read_only: true
+        bind:
+          create_host_path: false
+    expose:
+      - "8081"
+    networks:
+      - modern
+    stop_grace_period: 45s
+    mem_limit: 768m
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+    image: ${MONIBANK_MODERN_REGISTRY:-ghcr.io/stormsister}/monibank-modern-frontend:${MONIBANK_MODERN_IMAGE_TAG:?Set the shared sha-commit image tag}
+    container_name: monibank-modern-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MONIBANK_MODERN_WEB_PORT:-8089}:80"
+    networks:
+      - modern
+    mem_limit: 128m
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  modern:
+    name: monibank-modern-internal
+    driver: bridge

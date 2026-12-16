@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.git/
+.idea/
+*.iml
+**/.env
+**/.env.*
+**/*.log
+**/*.pem
+**/*.cer
+**/*.crt
+**/*.key
+**/*.p12
+**/*.jks
