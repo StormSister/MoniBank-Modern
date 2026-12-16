@@ -1,3 +1,5 @@
+import { optionalNumber } from './dashboardData.js'
+
 const text = (value) => String(value ?? '').trim()
 
 // LISTACC returns a maximum of ten accounts per page and a keyset cursor.
@@ -22,6 +24,9 @@ export function parseAccountPage(response) {
     iban: text(row?.MA_IBAN),
     currency: text(row?.MA_CURRENCY),
     status: text(row?.MA_STATUS),
+    balance: optionalNumber(row?.MA_BALANCE),
+    overdraft: optionalNumber(row?.MA_OVERDRAFT),
+    blocked: optionalNumber(row?.MA_BLOCKED),
   }))
   if (accounts.some(row => !/^[A-Za-z0-9]{1,13}$/.test(row.id))) {
     throw new Error('Invalid account identifier returned by the mainframe.')

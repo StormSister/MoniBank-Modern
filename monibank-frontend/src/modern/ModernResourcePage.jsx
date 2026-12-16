@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw, LockKeyhole } from 'lucide-react'
 import Button from '../components/ui/Button.jsx'
 import Panel from '../components/ui/Panel.jsx'
 import Notice from '../components/ui/Notice.jsx'
@@ -9,6 +9,8 @@ import contract from './contract.json'
 import AccountSelector from './AccountSelector.jsx'
 import PostingReceipt from './PostingReceipt.jsx'
 import { fetchAccountDirectory, eligibleTargets } from './accountOptions.js'
+import { optionalNumber } from './dashboardData.js'
+import { moneyText, statusText, typeText } from './readPresentation.js'
 
 // Operation names, request envelopes, and field lengths are generated from the
 // supplied Swagger. The UI must not alter an upstream CA_*, AA_*, etc. field.
@@ -23,7 +25,7 @@ const pages = {
     label: 'Accounts', description: 'Db2 account registry and status management',
     list: 'getMoniBank_LISTACC',
     actions: ['postMoniBank_ADDACCTC', 'putMoniBank_SETACCTC'],
-    columns: ['MA_ACCOUNT_ID', 'MA_CUSTOMER_ID', 'MA_IBAN', 'MA_TYPE', 'MA_CURRENCY', 'MA_STATUS'],
+    columns: ['MA_ACCOUNT_ID', 'MA_CUSTOMER_ID', 'MA_IBAN', 'MA_TYPE', 'MA_CURRENCY', 'MA_BALANCE', 'MA_OVERDRAFT', 'MA_BLOCKED', 'MA_STATUS'],
   },
   cards: {
     label: 'Cards', description: 'Card issuance and limits',
@@ -77,7 +79,28 @@ const actionLabels = {
   getMoniBank_GETDAYRP: 'Get daily report',
 }
 
+const submitLabels = {
+  postMoniBank_ADDCUSTC: 'Create customer', getCustomer: 'Search registry',
+  putMoniBank_SETCUSTC: 'Save customer status',
+  postMoniBank_ADDACCTC: 'Create account', putMoniBank_SETACCTC: 'Save account status',
+  postMoniBank_ADDCARDC: 'Create card', patchMoniBank_SETCARDC: 'Save card changes',
+  getMoniBank_LISTTXNC: 'Load transactions', postMoniBank_POSTTRFC: 'Send transfer',
+}
+const labels = {
+  ML_CUSTOMER_ID: 'Customer ID', MA_ACCOUNT_ID: 'Account ID', MA_CUSTOMER_ID: 'Customer ID',
+  MA_IBAN: 'IBAN', MA_BALANCE: 'Current balance', MA_OVERDRAFT: 'Overdraft limit', MA_BLOCKED: 'Blocked funds',
+  LC_CARD_ID: 'Card ID', LC_ACCOUNT_ID: 'Account ID', LC_DAILY_LIMIT: 'Daily limit',
+  AT_TXN_ID: 'Transaction ID', AT_ACCOUNT_ID: 'Account ID', AT_TXN_TYPE: 'Operation', AT_CREATED_AT: 'Date & time',
+  AA_CUSTOMER_ID: 'Customer ID', AA_BALANCE: 'Current balance', AA_OVERDRAFT: 'Overdraft limit', AA_BLOCKED: 'Blocked funds',
+  CA_ACCOUNT_ID: 'Account ID', CA_NATIONAL_ID: 'National ID', CA_DATE_BIRTH: 'Date of birth',
+  CA_CARD_TYPE: 'Card type', CA_EXPIRY: 'Expiry date', CA_DAILY_LIMIT: 'Daily limit',
+  TF_AMOUNT: 'Amount', TF_DETAIL: 'Description (optional)',
+  SC_NEW_LIMIT: 'New daily limit', SC_NEW_STATUS: 'New status',
+  accountId: 'Account ID', customerId: 'Customer ID', cardId: 'Card ID',
+}
+const moneyFields = new Set(['MA_BALANCE', 'MA_OVERDRAFT', 'MA_BLOCKED', 'AA_BALANCE', 'AA_OVERDRAFT', 'AA_BLOCKED', 'LC_DAILY_LIMIT', 'AT_AMOUNT'])
 function fieldLabel(name) {
+  if (labels[name]) return labels[name]
   return name.replace(/^[A-Z]{2}_/, '').replaceAll('_', ' ').toLowerCase()
     .replace(/^./, (letter) => letter.toUpperCase())
 }
@@ -169,17 +192,20 @@ async function execute(operationId, params = {}, body, signal) {
 }
 
 function ResultTable({ rows, columns }) {
-  const preferred = columns?.filter((key) => rows.some((row) => Object.hasOwn(row, key)))
-  const keys = preferred?.length ? preferred : Object.keys(rows[0] || {}).slice(0, 7)
+  const keys = columns?.length ? columns : Object.keys(rows[0] || {}).slice(0, 7)
   if (!rows.length) return <p className="px-4 py-6 text-sm text-mb-muted">No records returned for this page.</p>
   return <div className="overflow-x-auto"><table className="w-full min-w-[620px] text-left text-sm">
     <thead><tr className="border-b border-mb-border text-xs text-mb-muted">
-      {keys.map((key) => <th className="whitespace-nowrap px-4 py-3 font-medium" key={key}>{fieldLabel(key)}</th>)}
+      {keys.map((key) => <th scope="col" className={`whitespace-nowrap px-4 py-3 font-medium ${moneyFields.has(key) ? 'text-right' : ''}`} key={key}>{fieldLabel(key)}</th>)}
     </tr></thead>
     <tbody>{rows.map((row, i) => <tr className="border-b border-mb-border/60 hover:bg-white/[.025]" key={i}>
-      {keys.map((key) => <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-mb-text" key={key}>
-        {row[key] == null || String(row[key]).trim() === '' ? '—' : String(row[key]).trim()}
-      </td>)}
+      {keys.map((key) => {
+        const value = String(row[key] ?? '').trim()
+        return <td className={`whitespace-nowrap px-4 py-3 text-xs ${moneyFields.has(key) ? 'text-right font-mono tabular-nums text-mb-gold-light' : 'text-mb-text'}`} key={key}>
+          {moneyFields.has(key) ? moneyText(optionalNumber(row[key]), row.MA_CURRENCY || row.AA_CURRENCY || row.AT_CURRENCY || '') :
+            key.endsWith('_STATUS') && value ? statusText(value) : key === 'AT_TXN_TYPE' ? typeText(value) : value || '—'}
+        </td>
+      })}
     </tr>)}</tbody>
   </table></div>
 }
@@ -227,6 +253,9 @@ function ListSection({ operationId, columns, refresh }) {
     {data && resultProblem(data) && <div className="p-4"><Notice>{resultProblem(data)}</Notice></div>}
     {loading && <p className="px-4 pb-4 text-xs text-mb-muted">Loading from Modern Bank…</p>}
     {data && <ResultTable rows={itemsFrom(data)} columns={columns} />}
+    {operationId === 'getMoniBank_LISTACC' && data && itemsFrom(data).length > 0 &&
+      itemsFrom(data).some(row => optionalNumber(row.MA_BALANCE) == null) &&
+      <p className="px-4 pt-3 text-xs text-mb-muted">A dash means the account API did not return that amount. It is not a zero balance.</p>}
     <div className="flex items-center justify-end gap-3 p-4">
       <Button disabled={history.length <= 1 || loading} onClick={() => { setHistory((all) => all.slice(0, -1)); setData(null) }}>
         <ChevronLeft size={15} /> Previous
@@ -393,7 +422,34 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
       if (moneyOperation && dispatched && exception.status !== 400) setUncertain(true)
     } finally { setPending(false); inFlight.current = false }
   }
-  return <form onSubmit={submit} className="space-y-4 p-4">
+  const renderField = ([name, spec, source]) => {
+        const accountField = (cash && name === 'CA_ACCOUNT_ID') || (transfer && ['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name))
+        const id = `modern-${operationId}-${name}`
+        if (accountField) return <AccountSelector key={name} id={id} className="min-w-0"
+          label={cash ? 'Active account' : name === 'TF_FROM_ACCOUNT' ? 'Source account' : 'Destination account'}
+          accounts={name === 'TF_TO_ACCOUNT' ? targets : activeAccounts}
+          value={values[name] || ''} onChange={value => set(name, value)}
+          loading={accountState.status === 'loading'}
+          disabled={!integrationEnabled || accountState.status !== 'ready' || (name === 'TF_TO_ACCOUNT' && !selectedAccount)}
+          placeholder={name === 'TF_TO_ACCOUNT' ? (selectedAccount ? 'No other active account in this currency' : 'Choose source account first') : 'No active accounts available'} />
+        const allowed = choices[name]
+        return <FormField key={name} id={`modern-${operationId}-${name}`} label={moneyOperation ? ({ CA_TXN_TYPE: 'Operation', CA_TXN_AMOUNT: 'Amount', CA_TXN_DETAIL: 'Description (optional)', TF_DETAIL: 'Description (optional)' }[name] || fieldLabel(name)) : fieldLabel(name)} hint={name.includes('AMOUNT') && selectedAccount ? `Currency: ${selectedAccount.currency}` : ''}>
+          {allowed ? <Select id={`modern-${operationId}-${name}`} value={values[name] || ''} onChange={(e) => set(name, e.target.value)}>
+            {allowed.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </Select> : <Input id={`modern-${operationId}-${name}`}
+            inputMode={spec.type === 'number' ? 'decimal' : 'text'}
+            type={spec.type === 'number' ? 'number' : 'text'}
+            step={spec.type === 'number' ? '0.01' : undefined}
+            min={spec.type === 'number' && name.includes('AMOUNT') ? '0.01' : undefined}
+            maxLength={spec.maxLength} autoComplete="off"
+            placeholder={name === 'date' ? 'YYYYMMDD' : name === 'CA_EXPIRY' ? 'YYYYMM' : name.includes('DATE') || name === 'fromDate' || name === 'toDate' ? 'YYYY-MM-DD' : undefined}
+            value={values[name] ?? ''} onChange={(e) => set(name, e.target.value)} />}
+        </FormField>
+  }
+  return <form onSubmit={submit} className="space-y-5 p-4 sm:p-5">
+    {integrationEnabled && operation.method !== 'GET' && !writesEnabled && <div role="status" className="flex items-start gap-3 rounded-lg border border-mb-gold/25 bg-mb-gold/8 p-3 text-sm text-mb-gold-light">
+      <LockKeyhole className="mt-0.5 shrink-0" size={17}/><div><strong>Read-only mode</strong><p className="mt-0.5 text-xs text-mb-muted">You can browse accounts and prepare the form, but changes cannot be submitted while server writes are disabled.</p></div>
+    </div>}
     {moneyOperation && <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="text-sm text-mb-muted">
         {accountState.status === 'loading' ? 'Loading active accounts from Db2…' : accountState.status === 'ready'
@@ -404,37 +460,27 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
     {moneyOperation && accountState.error && <Notice>{accountState.error}</Notice>}
     {moneyOperation && accountState.warning && <p role="status" className="text-xs text-mb-muted">{accountState.warning}</p>}
     {moneyOperation && accountState.status === 'ready' && !activeAccounts.length && <Notice>No active accounts are available.</Notice>}
-    <fieldset disabled={pending || uncertain} className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {entries.map(([name, spec, source]) => {
-        const accountField = (cash && name === 'CA_ACCOUNT_ID') || (transfer && ['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name))
-        const id = `modern-${operationId}-${name}`
-        if (accountField) return <AccountSelector key={name} id={id}
-          label={cash ? 'Active account' : name === 'TF_FROM_ACCOUNT' ? 'Source account' : 'Destination account'}
-          accounts={name === 'TF_TO_ACCOUNT' ? targets : activeAccounts}
-          value={values[name] || ''} onChange={value => set(name, value)}
-          loading={accountState.status === 'loading'}
-          disabled={!integrationEnabled || accountState.status !== 'ready' || (name === 'TF_TO_ACCOUNT' && !selectedAccount)}
-          placeholder={name === 'TF_TO_ACCOUNT' ? 'No other active account in this currency' : 'No active accounts available'} />
-        const allowed = choices[name]
-        return <FormField key={name} id={`modern-${operationId}-${name}`} label={moneyOperation ? ({ CA_TXN_TYPE: 'Operation', CA_TXN_AMOUNT: 'Amount', CA_TXN_DETAIL: 'Description (optional)', TF_DETAIL: 'Description (optional)' }[name] || fieldLabel(name)) : fieldLabel(name)} hint={source === 'path' ? 'Path parameter' : name.includes('AMOUNT') && selectedAccount ? `Currency: ${selectedAccount.currency}` : ''}>
-          {allowed ? <Select id={`modern-${operationId}-${name}`} value={values[name] || ''} onChange={(e) => set(name, e.target.value)}>
-            {allowed.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </Select> : <Input id={`modern-${operationId}-${name}`}
-            inputMode={spec.type === 'number' ? 'decimal' : 'text'}
-            type={spec.type === 'number' ? 'number' : 'text'}
-            step={spec.type === 'number' ? '0.01' : undefined}
-            min={spec.type === 'number' && name.includes('AMOUNT') ? '0.01' : undefined}
-            maxLength={spec.maxLength}
-            placeholder={name === 'date' ? 'YYYYMMDD' : name === 'CA_EXPIRY' ? 'YYYYMM' : name.includes('DATE') || name === 'fromDate' || name === 'toDate' ? 'YYYY-MM-DD' : undefined}
-            value={values[name] ?? ''} onChange={(e) => set(name, e.target.value)} />}
-        </FormField>
-      })}
+    <fieldset disabled={pending || uncertain} className="min-w-0">
+      {moneyOperation ? <div className="space-y-5">
+        <div className={`grid gap-3 ${transfer ? 'lg:grid-cols-2' : 'max-w-3xl'}`}>
+          {entries.filter(([name]) => cash ? name === 'CA_ACCOUNT_ID' : ['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name)).map(entry =>
+            <div key={entry[0]} className="min-w-0 rounded-xl border border-mb-border bg-mb-ink/35 p-4">
+              {renderField(entry)}
+            </div>)}
+        </div>
+        <div className={`grid gap-4 ${transfer ? 'sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+          {entries.filter(([name]) => cash ? name !== 'CA_ACCOUNT_ID' : !['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name)).map(renderField)}
+        </div>
+      </div> : <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">{entries.map(renderField)}</div>}
     </fieldset>
-    {transfer && selectedAccount && accountState.status === 'ready' && !targets.length && <Notice>No other active account uses {selectedAccount.currency}. Cross-currency transfers are not supported by POSTTRFC.</Notice>}
-    {moneyOperation && <p className="text-xs text-mb-muted">Java generates the 8-character REQUEST_ID with SecureRandom. COBOL creates the ledger transaction ID using the Db2 sequence. Expand the complete response to inspect both.</p>}
-    <div className="flex items-center gap-3">
-      <Button type="submit" variant="primary" disabled={pending || !canSubmit || !accountsValid || uncertain || (moneyOperation && !values[cash ? 'CA_TXN_AMOUNT' : 'TF_AMOUNT'])}>{pending ? 'Sending…' : cash ? (values.CA_TXN_TYPE === 'WD' ? 'Withdraw' : 'Deposit') : actionLabels[operationId]} <ArrowRight size={15} /></Button>
-      <span className="font-mono text-[10px] text-mb-muted">{operation.method} {operation.path}</span>
+    {transfer && selectedAccount && accountState.status === 'ready' && !targets.length && <Notice>No other active account uses {selectedAccount.currency}. Choose a source account that has another active account in the same currency.</Notice>}
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mb-border pt-4">
+      <details className="max-w-2xl text-xs text-mb-muted">
+        <summary className="cursor-pointer font-medium text-mb-teal">Technical details</summary>
+        <p className="mt-2 font-mono">{operation.method} /api/zos{operation.path}</p>
+        {moneyOperation && <p className="mt-1 leading-relaxed">Java generates the 8-character request ID. COBOL creates ledger transaction IDs using the Db2 sequence. Expand the response after a successful operation to inspect them.</p>}
+      </details>
+      <Button type="submit" variant="primary" className="min-w-40" disabled={pending || !canSubmit || !accountsValid || uncertain || (moneyOperation && !values[cash ? 'CA_TXN_AMOUNT' : 'TF_AMOUNT'])}>{pending ? 'Sending…' : cash ? (values.CA_TXN_TYPE === 'WD' ? 'Withdraw funds' : 'Deposit funds') : submitLabels[operationId] || actionLabels[operationId]} <ArrowRight size={15} /></Button>
     </div>
     {error && <Notice>{error}</Notice>}
     {uncertain && <Notice>
@@ -471,14 +517,15 @@ export default function ModernResourcePage({ kind, integrationEnabled, writesEna
       <p className="mt-1 text-sm text-mb-muted">{config.description}</p>
     </div>
     {config.list && integrationEnabled && <ListSection operationId={config.list} columns={config.columns} refresh={refresh} />}
-    {!integrationEnabled && <Notice>Modern integration is disabled or the backend is unavailable. Configure and start the local backend before requesting data.</Notice>}
-    <Panel title="Operator actions">
-      <div className="flex flex-wrap gap-2 border-b border-mb-border p-4">
-        {config.actions.map((operation) => <Button key={operation} variant={selected === operation ? 'primary' : 'secondary'}
-          onClick={() => setSelected(operation)}>{actionLabels[operation]}</Button>)}
-      </div>
+    {!integrationEnabled && <Notice>Modern integration is disabled or the backend is unavailable. Check the backend integration configuration before requesting data.</Notice>}
+    <Panel title={kind === 'transfers' ? 'New transfer' : kind === 'transactions' ? 'Transaction operations' : `${config.label} operations`}
+      action={config.actions.length > 1 ? <div className="flex min-w-0 max-w-[65%] items-center gap-2">
+        <label htmlFor="operation-choice" className="hidden text-xs text-mb-muted sm:block">Action</label>
+        <Select id="operation-choice" aria-label="Select operation" className="min-w-0" value={selected} onChange={event => setSelected(event.target.value)}>
+          {config.actions.map(operation => <option key={operation} value={operation}>{actionLabels[operation]}</option>)}
+        </Select>
+      </div> : undefined}>
       <ActionForm key={selected} operationId={selected} integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} onSuccess={() => setRefresh((n) => n + 1)} />
     </Panel>
-    <p className="text-xs text-mb-muted">Field names and lengths are taken from the supplied z/OS Connect Swagger. Code selections without Swagger enum definitions require confirmation against Modern COBOL.</p>
   </div>
 }

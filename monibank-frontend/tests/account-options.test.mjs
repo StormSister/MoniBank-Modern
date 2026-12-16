@@ -49,3 +49,12 @@ test('rejects Db2 errors and incomplete or repeated page cursors', async () => {
   assert.throws(() => parseAccountPage({ MBLACCCA: { MA_RESULT_CODE: '0000', MA_RETURNED_COUNT: 3, MA_ACCOUNTS: [] } }), /Incomplete/)
   await assert.rejects(() => fetchActiveAccounts(async () => page([row(1)], row(1).MA_ACCOUNT_ID)), /repeated/)
 })
+
+test('keeps real balances when available and distinguishes missing from zero', () => {
+  const amounts = [undefined, 0, '123.45', '-5.50', '']
+  const rows = amounts.map((balance, i) => ({ ...row(i+1), MA_BALANCE: balance, MA_OVERDRAFT: '20.00', MA_BLOCKED: 0 }))
+  const accounts = parseAccountPage(page(rows)).accounts
+  assert.deepEqual(accounts.map(account => account.balance), [null, 0, 123.45, -5.5, null])
+  assert.equal(accounts[0].overdraft, 20)
+  assert.equal(accounts[0].blocked, 0)
+})

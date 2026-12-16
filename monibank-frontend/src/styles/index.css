@@ -72,3 +72,13 @@ button { cursor: pointer; }
 
 .mb-input:disabled { opacity: .6; cursor: not-allowed; }
 .mb-input option { background: #102431; color: #e7edf2; }
+
+/* Keep Chromium's saved-input/autofill appearance consistent with the dark UI. */
+.mb-input { color-scheme: dark; }
+.mb-input:-webkit-autofill,
+.mb-input:-webkit-autofill:hover,
+.mb-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0b1b27 inset !important;
+  -webkit-text-fill-color: #e7edf2 !important;
+  caret-color: #e7edf2;
+}
