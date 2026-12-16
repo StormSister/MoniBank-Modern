@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { parseAccountPage, fetchActiveAccounts, eligibleTargets, matchingAccounts } from '../src/modern/accountOptions.js'
+import { parseAccountPage, fetchActiveAccounts, fetchAccountDirectory, fetchCustomerDirectory, eligibleTargets, matchingAccounts } from '../src/modern/accountOptions.js'
 
 const row = (n, currency = 'PLN', status = 'A') => ({
   MA_ACCOUNT_ID: 'A' + String(n).padStart(12, '0'),
@@ -57,4 +57,38 @@ test('keeps real balances when available and distinguishes missing from zero', (
   assert.deepEqual(accounts.map(account => account.balance), [null, 0, 123.45, -5.5, null])
   assert.equal(accounts[0].overdraft, 20)
   assert.equal(accounts[0].blocked, 0)
+})
+
+
+const customerRow = (n, status = 'A', firstName = 'ŁUKASZ', lastName = 'ŻÓŁĆ') => ({
+  ML_CUSTOMER_ID: 'C' + String(n).padStart(12, '0'),
+  ML_FIRST_NAME: firstName, ML_LAST_NAME: lastName, ML_COUNTRY: 'PL', ML_STATUS: status,
+})
+const customerPage = (rows, next = '') => ({ MBLISTCA: {
+  ML_RESULT_CODE: '0000', ML_RETURNED_COUNT: rows.length, ML_HAS_MORE: next ? 'Y' : 'N', ML_NEXT_ID: next,
+  ML_CUSTOMERS: { ML_CUSTOMER: [...rows, {}] },
+}})
+
+test('open-account picker loads active customers across all pages and searches name or ID', async () => {
+  const calls = []
+  const cursor = customerRow(2).ML_CUSTOMER_ID
+  const get = async path => {
+    calls.push(path)
+    return path.includes('after=') ? customerPage([customerRow(3, 'A', 'ANNA', 'TESTOWA')]) :
+      customerPage([customerRow(1), customerRow(2, 'I')], cursor)
+  }
+  const { rows } = await fetchCustomerDirectory(get, undefined, { activeOnly: true })
+  assert.deepEqual(calls, ['/api/zos/customers', '/api/zos/customers?after=' + cursor])
+  assert.deepEqual(rows.map(row => row.id), [customerRow(1).ML_CUSTOMER_ID, customerRow(3).ML_CUSTOMER_ID])
+  assert.deepEqual(matchingAccounts(rows, 'zolc lukasz', '').map(row => row.id), [customerRow(1).ML_CUSTOMER_ID])
+  assert.equal(matchingAccounts(rows, customerRow(3).ML_CUSTOMER_ID, '')[0].customerName, 'ANNA TESTOWA')
+  await assert.rejects(fetchCustomerDirectory(async () => { throw new Error('customer registry unavailable') }, undefined, { activeOnly: true }), /customer registry unavailable/)
+})
+
+test('card issuance picker shows only active accounts and joins customer names', async () => {
+  const get = async path => path.includes('/accounts') ? page([row(1), row(2, 'PLN', 'I')]) : customerPage([customerRow(1)])
+  const { rows } = await fetchAccountDirectory(get, undefined, { activeOnly: true })
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].id, row(1).MA_ACCOUNT_ID)
+  assert.equal(rows[0].customerName, 'ŁUKASZ ŻÓŁĆ')
 })

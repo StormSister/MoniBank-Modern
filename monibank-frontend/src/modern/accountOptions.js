@@ -81,6 +81,7 @@ export function parseCustomerPage(response) {
   const customers = (Array.isArray(rows) ? rows : []).slice(0, count).map(row => ({
     id: text(row?.ML_CUSTOMER_ID),
     firstName: text(row?.ML_FIRST_NAME), lastName: text(row?.ML_LAST_NAME),
+    status: text(row?.ML_STATUS), country: text(row?.ML_COUNTRY),
   }))
   if (customers.some(row => !/^[A-Za-z0-9]{1,13}$/.test(row.id))) throw new Error('Invalid customer identifier.')
   const hasMore = text(page.ML_HAS_MORE)
@@ -105,6 +106,15 @@ async function fetchCustomers(get, signal) {
   throw new Error('Too many customer pages to complete the account name index.')
 }
 
+// Opening an account requires an existing active customer (ADDACCTC).
+export async function fetchCustomerDirectory(get, signal, { activeOnly = false } = {}) {
+  const customers = await fetchCustomers(get, signal)
+  const rows = [...customers.values()]
+    .filter(row => !activeOnly || row.status === 'A')
+    .map(row => ({ ...row, customerName: [row.firstName, row.lastName].filter(Boolean).join(' ') }))
+  return { rows, warning: '' }
+}
+
 export async function fetchAccountDirectory(get, signal, { activeOnly = false } = {}) {
   const [accounts, customerResult] = await Promise.all([
     fetchAccounts(get, signal),
@@ -127,7 +137,7 @@ export function matchingAccounts(accounts, phrase, selectedId) {
   const terms = normalize(phrase).split(/\s+/).filter(Boolean)
   return accounts.filter(account => {
     if (account.id === selectedId || !terms.length) return true
-    const haystack = normalize([account.id, account.iban, account.iban?.replace(/\s/g, ''), account.customer, account.customerName, account.currency].join(' '))
+    const haystack = normalize([account.id, account.iban, account.iban?.replace(/\s/g, ''), account.customer, account.customerName, account.currency, account.country].join(' '))
     return terms.every(term => haystack.includes(term))
   })
 }

@@ -8,7 +8,7 @@ import { apiGet, apiPost, apiPut, apiPatch } from '../lib/api.js'
 import contract from './contract.json'
 import AccountSelector from './AccountSelector.jsx'
 import PostingReceipt from './PostingReceipt.jsx'
-import { fetchAccountDirectory, eligibleTargets } from './accountOptions.js'
+import { fetchAccountDirectory, fetchCustomerDirectory, eligibleTargets } from './accountOptions.js'
 import { optionalNumber } from './dashboardData.js'
 import { moneyText, statusText, typeText } from './readPresentation.js'
 
@@ -273,6 +273,12 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
   const cash = operationId === 'postMoniBank_POSTTXNC'
   const transfer = operationId === 'postMoniBank_POSTTRFC'
   const moneyOperation = cash || transfer
+  const openAccount = operationId === 'postMoniBank_ADDACCTC'
+  const issueCard = operationId === 'postMoniBank_ADDCARDC'
+  const needsDirectory = moneyOperation || openAccount || issueCard
+  const directoryField = name => (openAccount && name === 'AA_CUSTOMER_ID') ||
+    ((cash || issueCard) && name === 'CA_ACCOUNT_ID') || (transfer && ['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name))
+  const registryNoun = openAccount ? 'customers' : 'accounts'
   const bodyFields = Object.fromEntries(Object.entries(operation.body?.fields || {})
     .filter(([name]) => !moneyOperation || !['CA_REQUEST_ID', 'TF_REQUEST_ID', 'CA_TXN_SOURCE_ID'].includes(name)))
   const pathFields = [...operation.path.matchAll(/\{([^}]+)\}/g)].map((m) => m[1])
@@ -289,22 +295,25 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
   const [uncertain, setUncertain] = useState(false)
   const activeAccounts = accountState.rows
   const targets = eligibleTargets(activeAccounts, values.TF_FROM_ACCOUNT)
-  const selectedAccount = activeAccounts.find(row => row.id === (cash ? values.CA_ACCOUNT_ID : values.TF_FROM_ACCOUNT))
-  const accountsValid = !moneyOperation || accountState.status === 'ready' && !!selectedAccount &&
-    (!transfer || targets.some(row => row.id === values.TF_TO_ACCOUNT))
+  const selectedAccount = activeAccounts.find(row => row.id === (cash || issueCard ? values.CA_ACCOUNT_ID : values.TF_FROM_ACCOUNT))
+  const selectedCustomer = openAccount ? accountState.rows.find(row => row.id === values.AA_CUSTOMER_ID) : null
+  const accountsValid = !needsDirectory || accountState.status === 'ready' &&
+    (openAccount ? !!selectedCustomer : !!selectedAccount && (!transfer || targets.some(row => row.id === values.TF_TO_ACCOUNT)))
   useEffect(() => {
-    if (!moneyOperation || !integrationEnabled) {
+    if (!needsDirectory || !integrationEnabled) {
       setAccountState({ status: 'idle', rows: [], error: '' })
       return
     }
     const controller = new AbortController()
     setAccountState({ status: 'loading', rows: [], error: '' })
-    fetchAccountDirectory(apiGet, controller.signal, { activeOnly: true }).then(({ rows, warning }) => {
+    const fetchDirectory = openAccount ? fetchCustomerDirectory : fetchAccountDirectory
+    fetchDirectory(apiGet, controller.signal, { activeOnly: true }).then(({ rows, warning }) => {
       if (!controller.signal.aborted) {
         setAccountState({ status: 'ready', rows, error: '', warning })
         setValues(old => {
           const next = { ...old }
-          if (cash && !rows.some(row => row.id === old.CA_ACCOUNT_ID)) next.CA_ACCOUNT_ID = ''
+          if ((cash || issueCard) && !rows.some(row => row.id === old.CA_ACCOUNT_ID)) next.CA_ACCOUNT_ID = ''
+          if (openAccount && !rows.some(row => row.id === old.AA_CUSTOMER_ID)) next.AA_CUSTOMER_ID = ''
           if (transfer) {
             if (!rows.some(row => row.id === old.TF_FROM_ACCOUNT)) next.TF_FROM_ACCOUNT = ''
             if (!eligibleTargets(rows, next.TF_FROM_ACCOUNT).some(row => row.id === old.TF_TO_ACCOUNT)) next.TF_TO_ACCOUNT = ''
@@ -316,7 +325,7 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
       if (!controller.signal.aborted) setAccountState({ status: 'error', rows: [], error: exception.message })
     })
     return () => controller.abort()
-  }, [moneyOperation, cash, transfer, integrationEnabled, accountRefresh])
+  }, [needsDirectory, cash, transfer, openAccount, issueCard, integrationEnabled, accountRefresh])
 
   const [error, setError] = useState('')
   const [data, setData] = useState(null)
@@ -423,15 +432,15 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
     } finally { setPending(false); inFlight.current = false }
   }
   const renderField = ([name, spec, source]) => {
-        const accountField = (cash && name === 'CA_ACCOUNT_ID') || (transfer && ['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name))
+        const accountField = directoryField(name)
         const id = `modern-${operationId}-${name}`
         if (accountField) return <AccountSelector key={name} id={id} className="min-w-0"
-          label={cash ? 'Active account' : name === 'TF_FROM_ACCOUNT' ? 'Source account' : 'Destination account'}
+          entity={openAccount ? 'customer' : 'account'} label={openAccount ? 'Customer' : cash || issueCard ? 'Active account' : name === 'TF_FROM_ACCOUNT' ? 'Source account' : 'Destination account'}
           accounts={name === 'TF_TO_ACCOUNT' ? targets : activeAccounts}
           value={values[name] || ''} onChange={value => set(name, value)}
           loading={accountState.status === 'loading'}
           disabled={!integrationEnabled || accountState.status !== 'ready' || (name === 'TF_TO_ACCOUNT' && !selectedAccount)}
-          placeholder={name === 'TF_TO_ACCOUNT' ? (selectedAccount ? 'No other active account in this currency' : 'Choose source account first') : 'No active accounts available'} />
+          placeholder={name === 'TF_TO_ACCOUNT' ? (selectedAccount ? 'No other active account in this currency' : 'Choose source account first') : openAccount ? 'No active customers available' : 'No active accounts available'} />
         const allowed = choices[name]
         return <FormField key={name} id={`modern-${operationId}-${name}`} label={moneyOperation ? ({ CA_TXN_TYPE: 'Operation', CA_TXN_AMOUNT: 'Amount', CA_TXN_DETAIL: 'Description (optional)', TF_DETAIL: 'Description (optional)' }[name] || fieldLabel(name)) : fieldLabel(name)} hint={name.includes('AMOUNT') && selectedAccount ? `Currency: ${selectedAccount.currency}` : ''}>
           {allowed ? <Select id={`modern-${operationId}-${name}`} value={values[name] || ''} onChange={(e) => set(name, e.target.value)}>
@@ -450,26 +459,26 @@ function ActionForm({ operationId, onSuccess, integrationEnabled, writesEnabled 
     {integrationEnabled && operation.method !== 'GET' && !writesEnabled && <div role="status" className="flex items-start gap-3 rounded-lg border border-mb-gold/25 bg-mb-gold/8 p-3 text-sm text-mb-gold-light">
       <LockKeyhole className="mt-0.5 shrink-0" size={17}/><div><strong>Read-only mode</strong><p className="mt-0.5 text-xs text-mb-muted">You can browse accounts and prepare the form, but changes cannot be submitted while server writes are disabled.</p></div>
     </div>}
-    {moneyOperation && <div className="flex flex-wrap items-center justify-between gap-2">
+    {needsDirectory && <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="text-sm text-mb-muted">
-        {accountState.status === 'loading' ? 'Loading active accounts from Db2…' : accountState.status === 'ready'
-          ? `${activeAccounts.length} active accounts available` : 'Active account list'}
+        {accountState.status === 'loading' ? `Loading active ${registryNoun} from Db2…` : accountState.status === 'ready'
+          ? `${accountState.rows.length} active ${registryNoun} available` : `Active ${registryNoun}`}
       </p>
-      <Button type="button" disabled={!integrationEnabled || pending || uncertain || accountState.status === 'loading'} onClick={() => setAccountRefresh(n => n + 1)}><RefreshCw size={15}/> Refresh accounts</Button>
+      <Button type="button" disabled={!integrationEnabled || pending || uncertain || accountState.status === 'loading'} onClick={() => setAccountRefresh(n => n + 1)}><RefreshCw size={15}/> Refresh {registryNoun}</Button>
     </div>}
-    {moneyOperation && accountState.error && <Notice>{accountState.error}</Notice>}
-    {moneyOperation && accountState.warning && <p role="status" className="text-xs text-mb-muted">{accountState.warning}</p>}
-    {moneyOperation && accountState.status === 'ready' && !activeAccounts.length && <Notice>No active accounts are available.</Notice>}
+    {needsDirectory && accountState.error && <Notice>{accountState.error}</Notice>}
+    {needsDirectory && accountState.warning && <p role="status" className="text-xs text-mb-muted">{accountState.warning}</p>}
+    {needsDirectory && accountState.status === 'ready' && !accountState.rows.length && <Notice>No active {registryNoun} are available.</Notice>}
     <fieldset disabled={pending || uncertain} className="min-w-0">
-      {moneyOperation ? <div className="space-y-5">
+      {needsDirectory ? <div className="space-y-5">
         <div className={`grid gap-3 ${transfer ? 'lg:grid-cols-2' : 'max-w-3xl'}`}>
-          {entries.filter(([name]) => cash ? name === 'CA_ACCOUNT_ID' : ['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name)).map(entry =>
+          {entries.filter(([name]) => directoryField(name)).map(entry =>
             <div key={entry[0]} className="min-w-0 rounded-xl border border-mb-border bg-mb-ink/35 p-4">
               {renderField(entry)}
             </div>)}
         </div>
         <div className={`grid gap-4 ${transfer ? 'sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
-          {entries.filter(([name]) => cash ? name !== 'CA_ACCOUNT_ID' : !['TF_FROM_ACCOUNT', 'TF_TO_ACCOUNT'].includes(name)).map(renderField)}
+          {entries.filter(([name]) => !directoryField(name)).map(renderField)}
         </div>
       </div> : <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">{entries.map(renderField)}</div>}
     </fieldset>
