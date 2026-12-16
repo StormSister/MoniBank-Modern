@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
-import { ArrowUpRight, ArrowLeftRight, BookOpen, CreditCard, Database, LayoutDashboard, ReceiptText, Users, Wallet } from 'lucide-react'
+import { ArrowUpRight, ArrowLeftRight, Banknote, BookOpen, CreditCard, Database, LayoutDashboard, ReceiptText, Users, Wallet } from 'lucide-react'
 import Brand from './components/layout/Brand.jsx'
 import ModernRoutes from './modern/ModernRoutes.jsx'
 import { apiGet } from './lib/api.js'
@@ -10,6 +10,7 @@ const links = [
   ['Customers', 'customers', Users],
   ['Accounts', 'accounts', Wallet],
   ['Cards', 'cards', CreditCard],
+  ['Cash Desk', 'cash-desk', Banknote],
   ['Transactions', 'transactions', ReceiptText],
   ['Transfers', 'transfers', ArrowLeftRight],
   ['Statements', 'statements', BookOpen],
