@@ -1,0 +1,2436 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "MoniBank REST API providing secure access to customer data through IBM z/OS Connect, CICS COBOL and Db2.",
+    "version": "1.0.0",
+    "title": "MoniBank"
+  },
+  "host": "zos-connect.example.invalid:9443",
+  "basePath": "/monibank/v1",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/accounts": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_LISTACC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 13
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_LISTACC_response_200"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "postMoniBank_ADDACCTC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "postMoniBank_ADDACCTC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_ADDACCTC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_ADDACCTC_response_200"
+            }
+          }
+        }
+      }
+    },
+    "/accounts/{accountId}": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "putMoniBank_SETACCTC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 13
+          },
+          {
+            "in": "body",
+            "name": "putMoniBank_SETACCTC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/putMoniBank_SETACCTC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/putMoniBank_SETACCTC_response_200"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/statement": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_GETSTMT",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 13
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "maxLength": 10
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "maxLength": 10
+          },
+          {
+            "name": "startTs",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 26
+          },
+          {
+            "name": "startId",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 13
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_GETSTMT_response_200"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/transactions": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_LISTTXNC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 13
+          },
+          {
+            "name": "startTs",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 26
+          },
+          {
+            "name": "startId",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 13
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_LISTTXNC_response_200"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/cards": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_LISTCARC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "startTs",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 26
+          },
+          {
+            "name": "startId",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 13
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_LISTCARC_response_200"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "postMoniBank_ADDCARDC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "postMoniBank_ADDCARDC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_ADDCARDC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_ADDCARDC_response_200"
+            }
+          }
+        }
+      }
+    },
+    "/cards/{cardId}": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "patchMoniBank_SETCARDC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "cardId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 13
+          },
+          {
+            "in": "body",
+            "name": "patchMoniBank_SETCARDC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/patchMoniBank_SETCARDC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/patchMoniBank_SETCARDC_response_200"
+            }
+          }
+        }
+      }
+    },
+    "/customers": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_LISTCUSC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 13
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_LISTCUSC_response_200"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "postMoniBank_ADDCUSTC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "postMoniBank_ADDCUSTC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_ADDCUSTC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_ADDCUSTC_response_200"
+            }
+          }
+        }
+      }
+    },
+    "/customers/{customerId}": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getCustomer",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 13
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getCustomer_response_200"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "putMoniBank_SETCUSTC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 13
+          },
+          {
+            "in": "body",
+            "name": "putMoniBank_SETCUSTC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/putMoniBank_SETCUSTC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/putMoniBank_SETCUSTC_response_200"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "MoniBank"
+        ],
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/reports/daily": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_GETDAYRP",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "maxLength": 8
+          },
+          {
+            "name": "afterCurrency",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_GETDAYRP_response_200"
+            }
+          }
+        }
+      }
+    },
+    "/transactions": {
+      "get": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "getMoniBank_LISTTXNA",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "startTs",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 26
+          },
+          {
+            "name": "startId",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 13
+          },
+          {
+            "in": "body",
+            "name": "getMoniBank_LISTTXNA_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_LISTTXNA_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/getMoniBank_LISTTXNA_response_200"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "postMoniBank_POSTTXNC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "postMoniBank_POSTTXNC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_POSTTXNC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_POSTTXNC_response_200"
+            }
+          }
+        }
+      }
+    },
+    "/transfers": {
+      "post": {
+        "tags": [
+          "MoniBank"
+        ],
+        "operationId": "postMoniBank_POSTTRFC",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "postMoniBank_POSTTRFC_request",
+            "description": "request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_POSTTRFC_request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/postMoniBank_POSTTRFC_response_200"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "getCustomer_response_200": {
+      "type": "object",
+      "properties": {
+        "MBCUSTCA": {
+          "type": "object",
+          "properties": {
+            "CA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "CA_CUSTOMER_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_COUNTRY": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_NATIONAL_ID": {
+              "type": "string",
+              "maxLength": 11
+            },
+            "CA_FIRST_NAME": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "CA_LAST_NAME": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "CA_DATE_BIRTH": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "CA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    "putMoniBank_SETCUSTC_request": {
+      "type": "object",
+      "properties": {
+        "MBCUSTCA": {
+          "type": "object",
+          "properties": {
+            "CA_CUSTOMER_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            }
+          }
+        }
+      }
+    },
+    "putMoniBank_SETCUSTC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBCUSTCA": {
+          "type": "object",
+          "properties": {
+            "CA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "CA_CUSTOMER_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_COUNTRY": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_NATIONAL_ID": {
+              "type": "string",
+              "maxLength": 11
+            },
+            "CA_FIRST_NAME": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "CA_LAST_NAME": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "CA_DATE_BIRTH": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "CA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_GETDAYRP_response_200": {
+      "type": "object",
+      "properties": {
+        "MBDAYCA": {
+          "type": "object",
+          "properties": {
+            "DR_BUSINESS_DATE": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "DR_AFTER_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "DR_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "DR_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            },
+            "DR_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "DR_NEXT_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "DR_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "DR_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "DR_REPORTS": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DR_STATE": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "DR_CURRENCY": {
+                    "type": "string",
+                    "maxLength": 3
+                  },
+                  "DR_OP_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_DP_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_WD_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_IN_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_CUST_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_ACTIVE_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_INACT_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_NEW_COUNT": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "DR_DP_AMOUNT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "DR_WD_AMOUNT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "DR_IN_AMOUNT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "DR_REQUEST_ID": {
+                    "type": "string",
+                    "maxLength": 8
+                  },
+                  "DR_CLOSED_AT": {
+                    "type": "string",
+                    "maxLength": 26
+                  },
+                  "DR_RSLT_CODE": {
+                    "type": "string",
+                    "maxLength": 12
+                  }
+                }
+              },
+              "maxItems": 5,
+              "minItems": 5
+            }
+          }
+        }
+      }
+    },
+    "patchMoniBank_SETCARDC_request": {
+      "type": "object",
+      "properties": {
+        "MBSCARCA": {
+          "type": "object",
+          "properties": {
+            "SC_CHANGE_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_CHANGE_LIMIT": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_NEW_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_NEW_LIMIT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            }
+          }
+        }
+      }
+    },
+    "patchMoniBank_SETCARDC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBSCARCA": {
+          "type": "object",
+          "properties": {
+            "SC_CARD_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SC_CHANGE_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_CHANGE_LIMIT": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_NEW_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_NEW_LIMIT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SC_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "SC_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SC_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SC_MASKED_NUMBER": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "SC_CARD_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_CARD_TYPE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SC_NETWORK": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "SC_EXPIRY": {
+              "type": "string",
+              "maxLength": 6
+            },
+            "SC_DAILY_LIMIT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SC_DAILY_SPENT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SC_SPENT_DATE": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "SC_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "SC_UPDATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "SC_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "SC_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_ADDCARDC_request": {
+      "type": "object",
+      "properties": {
+        "MBCRDCA": {
+          "type": "object",
+          "properties": {
+            "CA_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_CARD_TYPE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_NETWORK": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_EXPIRY": {
+              "type": "string",
+              "maxLength": 6
+            },
+            "CA_DAILY_LIMIT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_ADDCARDC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBCRDCA": {
+          "type": "object",
+          "properties": {
+            "CA_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_CARD_TYPE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_NETWORK": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_EXPIRY": {
+              "type": "string",
+              "maxLength": 6
+            },
+            "CA_DAILY_LIMIT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "CA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "CA_CARD_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_CARD_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_MASKED_NUMBER": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "CA_DAILY_SPENT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "CA_SPENT_DATE": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "CA_UPDATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "CA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "CA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_LISTCARC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBLCARCA": {
+          "type": "object",
+          "properties": {
+            "LC_START_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "LC_START_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "LC_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "LC_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            },
+            "LC_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "LC_NEXT_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "LC_NEXT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "LC_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "LC_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "LC_CARDS": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "LC_CARD_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "LC_ACCOUNT_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "LC_CUSTOMER_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "LC_MASKED_NUMBER": {
+                    "type": "string",
+                    "maxLength": 16
+                  },
+                  "LC_STATUS": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "LC_TYPE": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "LC_NETWORK": {
+                    "type": "string",
+                    "maxLength": 2
+                  },
+                  "LC_EXPIRY": {
+                    "type": "string",
+                    "maxLength": 6
+                  },
+                  "LC_DAILY_LIMIT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "LC_DAILY_SPENT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "LC_SPENT_DATE": {
+                    "type": "string",
+                    "maxLength": 10
+                  },
+                  "LC_CREATED_AT": {
+                    "type": "string",
+                    "maxLength": 26
+                  },
+                  "LC_UPDATED_AT": {
+                    "type": "string",
+                    "maxLength": 26
+                  }
+                }
+              },
+              "maxItems": 10,
+              "minItems": 10
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_GETSTMT_response_200": {
+      "type": "object",
+      "properties": {
+        "MBSTMCA": {
+          "type": "object",
+          "properties": {
+            "SM_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SM_FROM_DATE": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "SM_TO_DATE": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "SM_START_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "SM_START_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SM_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "SM_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            },
+            "SM_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SM_NEXT_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "SM_NEXT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SM_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "SM_ACCOUNT_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "SM_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "SM_IBAN": {
+              "type": "string",
+              "maxLength": 34
+            },
+            "SM_OPENING_BAL": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SM_CREDIT_TOTAL": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SM_DEBIT_TOTAL": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SM_CLOSING_BAL": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "SM_CREDIT_COUNT": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            "SM_DEBIT_COUNT": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            "SM_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "SM_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "SM_TRANSACTIONS": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SM_TXN_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "SM_TXN_TYPE": {
+                    "type": "string",
+                    "maxLength": 2
+                  },
+                  "SM_DIRECTION": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "SM_STATUS": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "SM_TXN_CURRENCY": {
+                    "type": "string",
+                    "maxLength": 3
+                  },
+                  "SM_AMOUNT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "SM_BALANCE_AFTER": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "SM_DETAIL": {
+                    "type": "string",
+                    "maxLength": 34
+                  },
+                  "SM_SOURCE_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "SM_REQUEST_ID": {
+                    "type": "string",
+                    "maxLength": 8
+                  },
+                  "SM_CREATED_AT": {
+                    "type": "string",
+                    "maxLength": 26
+                  }
+                }
+              },
+              "maxItems": 10,
+              "minItems": 10
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_LISTTXNC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBLTXNCA": {
+          "type": "object",
+          "properties": {
+            "LT_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "LT_START_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "LT_START_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "LT_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "LT_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            },
+            "LT_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "LT_NEXT_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "LT_NEXT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "LT_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "LT_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "LT_TRANSACTIONS": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "LT_TXN_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "LT_TXN_TYPE": {
+                    "type": "string",
+                    "maxLength": 2
+                  },
+                  "LT_DIRECTION": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "LT_STATUS": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "LT_CURRENCY": {
+                    "type": "string",
+                    "maxLength": 3
+                  },
+                  "LT_AMOUNT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "LT_BALANCE_AFTER": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "LT_DETAIL": {
+                    "type": "string",
+                    "maxLength": 34
+                  },
+                  "LT_SOURCE_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "LT_REQUEST_ID": {
+                    "type": "string",
+                    "maxLength": 8
+                  },
+                  "LT_CREATED_AT": {
+                    "type": "string",
+                    "maxLength": 26
+                  }
+                }
+              },
+              "maxItems": 10,
+              "minItems": 10
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_POSTTXNC_request": {
+      "type": "object",
+      "properties": {
+        "MBTXNCA": {
+          "type": "object",
+          "properties": {
+            "CA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "CA_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_TXN_TYPE": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_TXN_AMOUNT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "CA_TXN_DETAIL": {
+              "type": "string",
+              "maxLength": 34
+            },
+            "CA_TXN_SOURCE_ID": {
+              "type": "string",
+              "maxLength": 13
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_POSTTXNC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBTXNCA": {
+          "type": "object",
+          "properties": {
+            "CA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "CA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "CA_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_TXN_TYPE": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_TXN_AMOUNT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "CA_TXN_DETAIL": {
+              "type": "string",
+              "maxLength": 34
+            },
+            "CA_TXN_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_TXN_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_TXN_DIRECTION": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_TXN_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "CA_TXN_BALANCE_AFTER": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "CA_TXN_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "CA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "CA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_LISTTXNA_request": {
+      "type": "object",
+      "properties": {
+        "MBATXNCA": {
+          "type": "object",
+          "properties": {
+            "AT_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_LISTTXNA_response_200": {
+      "type": "object",
+      "properties": {
+        "MBATXNCA": {
+          "type": "object",
+          "properties": {
+            "AT_START_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "AT_START_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AT_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "AT_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            },
+            "AT_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "AT_NEXT_TS": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "AT_NEXT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AT_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "AT_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "AT_TRANSACTIONS": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "AT_TXN_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "AT_ACCOUNT_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "AT_TXN_TYPE": {
+                    "type": "string",
+                    "maxLength": 2
+                  },
+                  "AT_DIRECTION": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "AT_STATUS": {
+                    "type": "string",
+                    "maxLength": 1
+                  },
+                  "AT_CURRENCY": {
+                    "type": "string",
+                    "maxLength": 3
+                  },
+                  "AT_AMOUNT": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "AT_BALANCE_AFTER": {
+                    "type": "number",
+                    "format": "decimal",
+                    "minimum": -9999999999999.99,
+                    "maximum": 9999999999999.99
+                  },
+                  "AT_DETAIL": {
+                    "type": "string",
+                    "maxLength": 34
+                  },
+                  "AT_SOURCE_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "AT_REQUEST_ID": {
+                    "type": "string",
+                    "maxLength": 8
+                  },
+                  "AT_CREATED_AT": {
+                    "type": "string",
+                    "maxLength": 26
+                  }
+                }
+              },
+              "maxItems": 10,
+              "minItems": 10
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_POSTTRFC_request": {
+      "type": "object",
+      "properties": {
+        "MBTRFCA": {
+          "type": "object",
+          "properties": {
+            "TF_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "TF_FROM_ACCOUNT": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "TF_TO_ACCOUNT": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "TF_AMOUNT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "TF_DETAIL": {
+              "type": "string",
+              "maxLength": 34
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_POSTTRFC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBTRFCA": {
+          "type": "object",
+          "properties": {
+            "TF_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "TF_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "TF_FROM_ACCOUNT": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "TF_TO_ACCOUNT": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "TF_AMOUNT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "TF_DETAIL": {
+              "type": "string",
+              "maxLength": 34
+            },
+            "TF_DEBIT_TXN_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "TF_CREDIT_TXN_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "TF_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "TF_FROM_BALANCE": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "TF_TO_BALANCE": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "TF_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "TF_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "TF_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "putMoniBank_SETACCTC_request": {
+      "type": "object",
+      "properties": {
+        "MBACCTCA": {
+          "type": "object",
+          "properties": {
+            "AA_ACCOUNT_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            }
+          }
+        }
+      }
+    },
+    "putMoniBank_SETACCTC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBACCTCA": {
+          "type": "object",
+          "properties": {
+            "AA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "AA_ACCOUNT_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "AA_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_IBAN": {
+              "type": "string",
+              "maxLength": 34
+            },
+            "AA_ACCOUNT_TYPE": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "AA_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "AA_BALANCE": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "AA_OVERDRAFT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "AA_BLOCKED": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "AA_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "AA_UPDATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "AA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "AA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_ADDACCTC_request": {
+      "type": "object",
+      "properties": {
+        "MBACCTCA": {
+          "type": "object",
+          "properties": {
+            "AA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_ACCOUNT_TYPE": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "AA_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_ADDACCTC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBACCTCA": {
+          "type": "object",
+          "properties": {
+            "AA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "AA_ACCOUNT_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "AA_ACCOUNT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "AA_IBAN": {
+              "type": "string",
+              "maxLength": 34
+            },
+            "AA_ACCOUNT_TYPE": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "AA_CURRENCY": {
+              "type": "string",
+              "maxLength": 3
+            },
+            "AA_BALANCE": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "AA_OVERDRAFT": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "AA_BLOCKED": {
+              "type": "number",
+              "format": "decimal",
+              "minimum": -9999999999999.99,
+              "maximum": 9999999999999.99
+            },
+            "AA_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "AA_UPDATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "AA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "AA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_LISTACC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBLACCCA": {
+          "type": "object",
+          "properties": {
+            "MA_START_AFTER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "MA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "MA_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            },
+            "MA_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "MA_NEXT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "MA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "MA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "MA_ACCOUNTS": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "MA_ACCOUNT_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "MA_CUSTOMER_ID": {
+                    "type": "string",
+                    "maxLength": 13
+                  },
+                  "MA_IBAN": {
+                    "type": "string",
+                    "maxLength": 34
+                  },
+                  "MA_TYPE": {
+                    "type": "string",
+                    "maxLength": 2
+                  },
+                  "MA_CURRENCY": {
+                    "type": "string",
+                    "maxLength": 3
+                  },
+                  "MA_STATUS": {
+                    "type": "string",
+                    "maxLength": 1
+                  }
+                }
+              },
+              "maxItems": 10,
+              "minItems": 10
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_ADDCUSTC_request": {
+      "type": "object",
+      "properties": {
+        "MBCUSTCA": {
+          "type": "object",
+          "properties": {
+            "CA_COUNTRY": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_NATIONAL_ID": {
+              "type": "string",
+              "maxLength": 11
+            },
+            "CA_FIRST_NAME": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "CA_LAST_NAME": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "CA_DATE_BIRTH": {
+              "type": "string",
+              "maxLength": 10
+            }
+          }
+        }
+      }
+    },
+    "postMoniBank_ADDCUSTC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBCUSTCA": {
+          "type": "object",
+          "properties": {
+            "CA_REQUEST_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "CA_CUSTOMER_STATUS": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "CA_CUSTOMER_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "CA_COUNTRY": {
+              "type": "string",
+              "maxLength": 2
+            },
+            "CA_NATIONAL_ID": {
+              "type": "string",
+              "maxLength": 11
+            },
+            "CA_FIRST_NAME": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "CA_LAST_NAME": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "CA_DATE_BIRTH": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_CREATED_AT": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "CA_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "CA_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    },
+    "getMoniBank_LISTCUSC_response_200": {
+      "type": "object",
+      "properties": {
+        "MBLISTCA": {
+          "type": "object",
+          "properties": {
+            "ML_RESULT_CODE": {
+              "type": "string",
+              "maxLength": 4
+            },
+            "ML_NEXT_ID": {
+              "type": "string",
+              "maxLength": 13
+            },
+            "ML_RETURNED_COUNT": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            },
+            "ML_HAS_MORE": {
+              "type": "string",
+              "maxLength": 1
+            },
+            "ML_ERROR_TEXT": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ML_SQLCODE_TEXT": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "ML_CUSTOMERS": {
+              "type": "object",
+              "properties": {
+                "ML_CUSTOMER": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ML_CUSTOMER_ID": {
+                        "type": "string",
+                        "maxLength": 13
+                      },
+                      "ML_COUNTRY": {
+                        "type": "string",
+                        "maxLength": 2
+                      },
+                      "ML_FIRST_NAME": {
+                        "type": "string",
+                        "maxLength": 30
+                      },
+                      "ML_LAST_NAME": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "ML_STATUS": {
+                        "type": "string",
+                        "maxLength": 1
+                      }
+                    }
+                  },
+                  "maxItems": 10,
+                  "minItems": 10
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

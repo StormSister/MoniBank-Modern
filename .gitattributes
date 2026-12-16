@@ -1,0 +1,8 @@
+*.cbl -text
+*.CBL -text
+*.cpy -text
+*.CPY -text
+*.bms -text
+*.BMS -text
+*.jcl -text
+*.JCL -text

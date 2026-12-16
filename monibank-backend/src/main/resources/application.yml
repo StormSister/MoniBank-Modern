@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: monibank-modern
+server:
+  address: 127.0.0.1
+  port: ${MODERN_BACKEND_PORT:8081}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+monibank:
+  zos:
+    enabled: ${MONIBANK_ZOS_ENABLED:false}
+    writes-enabled: ${MONIBANK_ZOS_WRITES_ENABLED:false}
+    connect:
+      base-url: ${MONIBANK_ZOS_CONNECT_URL:}
+      username: ${MONIBANK_ZOS_USERNAME:}
+      password: ${MONIBANK_ZOS_PASSWORD:}
+      connect-timeout: ${MONIBANK_ZOS_CONNECT_TIMEOUT:PT5S}
+      read-timeout: ${MONIBANK_ZOS_READ_TIMEOUT:PT30S}

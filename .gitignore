@@ -1,0 +1,27 @@
+# Build outputs
+**/target/
+**/node_modules/
+**/dist/
+**/.idea/
+**/*.iml
+**/__pycache__/
+# Local credentials/configuration
+**/.env
+**/.env.*
+!**/.env.example
+**/*.p12
+**/*.jks
+**/*.key
+**/application-local.yml
+**/*.log
+# Additional local security files
+**/*.pem
+**/*.cer
+**/*.crt
+**/*.pfx
+**/*.pkcs12
+**/*.truststore
+**/*.keystore
+**/application-local.properties
+**/application-local.yaml
+**/*.zip

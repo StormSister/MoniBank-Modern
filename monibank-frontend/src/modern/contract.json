@@ -1,0 +1,613 @@
+{
+  "getMoniBank_LISTACC": {
+    "method": "GET",
+    "path": "/accounts",
+    "parameters": {
+      "after": {
+        "required": false,
+        "maxLength": 13
+      }
+    },
+    "body": null,
+    "response": {
+      "envelope": "MBLACCCA",
+      "fields": [
+        "MA_START_AFTER_ID",
+        "MA_RESULT_CODE",
+        "MA_RETURNED_COUNT",
+        "MA_HAS_MORE",
+        "MA_NEXT_ID",
+        "MA_SQLCODE_TEXT",
+        "MA_ERROR_TEXT",
+        "MA_ACCOUNTS"
+      ]
+    }
+  },
+  "postMoniBank_ADDACCTC": {
+    "method": "POST",
+    "path": "/accounts",
+    "parameters": {},
+    "body": {
+      "envelope": "MBACCTCA",
+      "fields": {
+        "AA_CUSTOMER_ID": {
+          "type": "string",
+          "maxLength": 13
+        },
+        "AA_ACCOUNT_TYPE": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "AA_CURRENCY": {
+          "type": "string",
+          "maxLength": 3
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBACCTCA",
+      "fields": [
+        "AA_REQUEST_ID",
+        "AA_RESULT_CODE",
+        "AA_ACCOUNT_STATUS",
+        "AA_ACCOUNT_ID",
+        "AA_CUSTOMER_ID",
+        "AA_IBAN",
+        "AA_ACCOUNT_TYPE",
+        "AA_CURRENCY",
+        "AA_BALANCE",
+        "AA_OVERDRAFT",
+        "AA_BLOCKED",
+        "AA_CREATED_AT",
+        "AA_UPDATED_AT",
+        "AA_SQLCODE_TEXT",
+        "AA_ERROR_TEXT"
+      ]
+    }
+  },
+  "putMoniBank_SETACCTC": {
+    "method": "PUT",
+    "path": "/accounts/{accountId}",
+    "parameters": {},
+    "body": {
+      "envelope": "MBACCTCA",
+      "fields": {
+        "AA_ACCOUNT_STATUS": {
+          "type": "string",
+          "maxLength": 1
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBACCTCA",
+      "fields": [
+        "AA_REQUEST_ID",
+        "AA_RESULT_CODE",
+        "AA_ACCOUNT_STATUS",
+        "AA_ACCOUNT_ID",
+        "AA_CUSTOMER_ID",
+        "AA_IBAN",
+        "AA_ACCOUNT_TYPE",
+        "AA_CURRENCY",
+        "AA_BALANCE",
+        "AA_OVERDRAFT",
+        "AA_BLOCKED",
+        "AA_CREATED_AT",
+        "AA_UPDATED_AT",
+        "AA_SQLCODE_TEXT",
+        "AA_ERROR_TEXT"
+      ]
+    }
+  },
+  "getMoniBank_GETSTMT": {
+    "method": "GET",
+    "path": "/accounts/{accountId}/statement",
+    "parameters": {
+      "fromDate": {
+        "required": true,
+        "maxLength": 10
+      },
+      "toDate": {
+        "required": true,
+        "maxLength": 10
+      },
+      "startTs": {
+        "required": false,
+        "maxLength": 26
+      },
+      "startId": {
+        "required": false,
+        "maxLength": 13
+      }
+    },
+    "body": null,
+    "response": {
+      "envelope": "MBSTMCA",
+      "fields": [
+        "SM_ACCOUNT_ID",
+        "SM_FROM_DATE",
+        "SM_TO_DATE",
+        "SM_START_TS",
+        "SM_START_ID",
+        "SM_RESULT_CODE",
+        "SM_RETURNED_COUNT",
+        "SM_HAS_MORE",
+        "SM_NEXT_TS",
+        "SM_NEXT_ID",
+        "SM_CURRENCY",
+        "SM_ACCOUNT_STATUS",
+        "SM_CUSTOMER_ID",
+        "SM_IBAN",
+        "SM_OPENING_BAL",
+        "SM_CREDIT_TOTAL",
+        "SM_DEBIT_TOTAL",
+        "SM_CLOSING_BAL",
+        "SM_CREDIT_COUNT",
+        "SM_DEBIT_COUNT",
+        "SM_SQLCODE_TEXT",
+        "SM_ERROR_TEXT",
+        "SM_TRANSACTIONS"
+      ]
+    }
+  },
+  "getMoniBank_LISTTXNC": {
+    "method": "GET",
+    "path": "/accounts/{accountId}/transactions",
+    "parameters": {
+      "startTs": {
+        "required": false,
+        "maxLength": 26
+      },
+      "startId": {
+        "required": false,
+        "maxLength": 13
+      }
+    },
+    "body": null,
+    "response": {
+      "envelope": "MBLTXNCA",
+      "fields": [
+        "LT_ACCOUNT_ID",
+        "LT_START_TS",
+        "LT_START_ID",
+        "LT_RESULT_CODE",
+        "LT_RETURNED_COUNT",
+        "LT_HAS_MORE",
+        "LT_NEXT_TS",
+        "LT_NEXT_ID",
+        "LT_SQLCODE_TEXT",
+        "LT_ERROR_TEXT",
+        "LT_TRANSACTIONS"
+      ]
+    }
+  },
+  "getMoniBank_LISTCARC": {
+    "method": "GET",
+    "path": "/cards",
+    "parameters": {
+      "startTs": {
+        "required": false,
+        "maxLength": 26
+      },
+      "startId": {
+        "required": false,
+        "maxLength": 13
+      }
+    },
+    "body": null,
+    "response": {
+      "envelope": "MBLCARCA",
+      "fields": [
+        "LC_START_TS",
+        "LC_START_ID",
+        "LC_RESULT_CODE",
+        "LC_RETURNED_COUNT",
+        "LC_HAS_MORE",
+        "LC_NEXT_TS",
+        "LC_NEXT_ID",
+        "LC_SQLCODE_TEXT",
+        "LC_ERROR_TEXT",
+        "LC_CARDS"
+      ]
+    }
+  },
+  "postMoniBank_ADDCARDC": {
+    "method": "POST",
+    "path": "/cards",
+    "parameters": {},
+    "body": {
+      "envelope": "MBCRDCA",
+      "fields": {
+        "CA_ACCOUNT_ID": {
+          "type": "string",
+          "maxLength": 13
+        },
+        "CA_CARD_TYPE": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "CA_NETWORK": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "CA_EXPIRY": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "CA_DAILY_LIMIT": {
+          "type": "number",
+          "minimum": -9999999999999.99,
+          "maximum": 9999999999999.99
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBCRDCA",
+      "fields": [
+        "CA_ACCOUNT_ID",
+        "CA_CARD_TYPE",
+        "CA_NETWORK",
+        "CA_EXPIRY",
+        "CA_DAILY_LIMIT",
+        "CA_RESULT_CODE",
+        "CA_CARD_ID",
+        "CA_CUSTOMER_ID",
+        "CA_CARD_STATUS",
+        "CA_MASKED_NUMBER",
+        "CA_DAILY_SPENT",
+        "CA_SPENT_DATE",
+        "CA_CREATED_AT",
+        "CA_UPDATED_AT",
+        "CA_SQLCODE_TEXT",
+        "CA_ERROR_TEXT"
+      ]
+    }
+  },
+  "patchMoniBank_SETCARDC": {
+    "method": "PATCH",
+    "path": "/cards/{cardId}",
+    "parameters": {},
+    "body": {
+      "envelope": "MBSCARCA",
+      "fields": {
+        "SC_CHANGE_STATUS": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "SC_CHANGE_LIMIT": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "SC_NEW_STATUS": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "SC_NEW_LIMIT": {
+          "type": "number",
+          "minimum": -9999999999999.99,
+          "maximum": 9999999999999.99
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBSCARCA",
+      "fields": [
+        "SC_CARD_ID",
+        "SC_CHANGE_STATUS",
+        "SC_CHANGE_LIMIT",
+        "SC_NEW_STATUS",
+        "SC_NEW_LIMIT",
+        "SC_RESULT_CODE",
+        "SC_ACCOUNT_ID",
+        "SC_CUSTOMER_ID",
+        "SC_MASKED_NUMBER",
+        "SC_CARD_STATUS",
+        "SC_CARD_TYPE",
+        "SC_NETWORK",
+        "SC_EXPIRY",
+        "SC_DAILY_LIMIT",
+        "SC_DAILY_SPENT",
+        "SC_SPENT_DATE",
+        "SC_CREATED_AT",
+        "SC_UPDATED_AT",
+        "SC_SQLCODE_TEXT",
+        "SC_ERROR_TEXT"
+      ]
+    }
+  },
+  "getMoniBank_LISTCUSC": {
+    "method": "GET",
+    "path": "/customers",
+    "parameters": {
+      "after": {
+        "required": false,
+        "maxLength": 13
+      }
+    },
+    "body": null,
+    "response": {
+      "envelope": "MBLISTCA",
+      "fields": [
+        "ML_RESULT_CODE",
+        "ML_NEXT_ID",
+        "ML_RETURNED_COUNT",
+        "ML_HAS_MORE",
+        "ML_ERROR_TEXT",
+        "ML_SQLCODE_TEXT",
+        "ML_CUSTOMERS"
+      ]
+    }
+  },
+  "postMoniBank_ADDCUSTC": {
+    "method": "POST",
+    "path": "/customers",
+    "parameters": {},
+    "body": {
+      "envelope": "MBCUSTCA",
+      "fields": {
+        "CA_COUNTRY": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "CA_NATIONAL_ID": {
+          "type": "string",
+          "maxLength": 11
+        },
+        "CA_FIRST_NAME": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "CA_LAST_NAME": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "CA_DATE_BIRTH": {
+          "type": "string",
+          "maxLength": 10
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBCUSTCA",
+      "fields": [
+        "CA_REQUEST_ID",
+        "CA_RESULT_CODE",
+        "CA_CUSTOMER_STATUS",
+        "CA_CUSTOMER_ID",
+        "CA_COUNTRY",
+        "CA_NATIONAL_ID",
+        "CA_FIRST_NAME",
+        "CA_LAST_NAME",
+        "CA_DATE_BIRTH",
+        "CA_CREATED_AT",
+        "CA_SQLCODE_TEXT",
+        "CA_ERROR_TEXT"
+      ]
+    }
+  },
+  "getCustomer": {
+    "method": "GET",
+    "path": "/customers/{customerId}",
+    "parameters": {},
+    "body": null,
+    "response": {
+      "envelope": "MBCUSTCA",
+      "fields": [
+        "CA_REQUEST_ID",
+        "CA_RESULT_CODE",
+        "CA_CUSTOMER_STATUS",
+        "CA_CUSTOMER_ID",
+        "CA_COUNTRY",
+        "CA_NATIONAL_ID",
+        "CA_FIRST_NAME",
+        "CA_LAST_NAME",
+        "CA_DATE_BIRTH",
+        "CA_CREATED_AT",
+        "CA_SQLCODE_TEXT",
+        "CA_ERROR_TEXT"
+      ]
+    }
+  },
+  "putMoniBank_SETCUSTC": {
+    "method": "PUT",
+    "path": "/customers/{customerId}",
+    "parameters": {},
+    "body": {
+      "envelope": "MBCUSTCA",
+      "fields": {
+        "CA_CUSTOMER_STATUS": {
+          "type": "string",
+          "maxLength": 1
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBCUSTCA",
+      "fields": [
+        "CA_REQUEST_ID",
+        "CA_RESULT_CODE",
+        "CA_CUSTOMER_STATUS",
+        "CA_CUSTOMER_ID",
+        "CA_COUNTRY",
+        "CA_NATIONAL_ID",
+        "CA_FIRST_NAME",
+        "CA_LAST_NAME",
+        "CA_DATE_BIRTH",
+        "CA_CREATED_AT",
+        "CA_SQLCODE_TEXT",
+        "CA_ERROR_TEXT"
+      ]
+    }
+  },
+  "getMoniBank_GETDAYRP": {
+    "method": "GET",
+    "path": "/reports/daily",
+    "parameters": {
+      "date": {
+        "required": true,
+        "maxLength": 8
+      },
+      "afterCurrency": {
+        "required": false,
+        "maxLength": 3
+      }
+    },
+    "body": null,
+    "response": {
+      "envelope": "MBDAYCA",
+      "fields": [
+        "DR_BUSINESS_DATE",
+        "DR_AFTER_CURRENCY",
+        "DR_RESULT_CODE",
+        "DR_RETURNED_COUNT",
+        "DR_HAS_MORE",
+        "DR_NEXT_CURRENCY",
+        "DR_SQLCODE_TEXT",
+        "DR_ERROR_TEXT",
+        "DR_REPORTS"
+      ]
+    }
+  },
+  "getMoniBank_LISTTXNA": {
+    "method": "GET",
+    "path": "/transactions",
+    "parameters": {
+      "startTs": {
+        "required": false,
+        "maxLength": 26
+      },
+      "startId": {
+        "required": false,
+        "maxLength": 13
+      }
+    },
+    "body": {
+      "envelope": "MBATXNCA",
+      "fields": {
+        "AT_ERROR_TEXT": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBATXNCA",
+      "fields": [
+        "AT_START_TS",
+        "AT_START_ID",
+        "AT_RESULT_CODE",
+        "AT_RETURNED_COUNT",
+        "AT_HAS_MORE",
+        "AT_NEXT_TS",
+        "AT_NEXT_ID",
+        "AT_SQLCODE_TEXT",
+        "AT_ERROR_TEXT",
+        "AT_TRANSACTIONS"
+      ]
+    }
+  },
+  "postMoniBank_POSTTXNC": {
+    "method": "POST",
+    "path": "/transactions",
+    "parameters": {},
+    "body": {
+      "envelope": "MBTXNCA",
+      "fields": {
+        "CA_REQUEST_ID": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "CA_ACCOUNT_ID": {
+          "type": "string",
+          "maxLength": 13
+        },
+        "CA_TXN_TYPE": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "CA_TXN_AMOUNT": {
+          "type": "number",
+          "minimum": -9999999999999.99,
+          "maximum": 9999999999999.99
+        },
+        "CA_TXN_DETAIL": {
+          "type": "string",
+          "maxLength": 34
+        },
+        "CA_TXN_SOURCE_ID": {
+          "type": "string",
+          "maxLength": 13
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBTXNCA",
+      "fields": [
+        "CA_REQUEST_ID",
+        "CA_RESULT_CODE",
+        "CA_ACCOUNT_ID",
+        "CA_TXN_TYPE",
+        "CA_TXN_AMOUNT",
+        "CA_TXN_DETAIL",
+        "CA_TXN_ID",
+        "CA_TXN_STATUS",
+        "CA_TXN_DIRECTION",
+        "CA_TXN_CURRENCY",
+        "CA_TXN_BALANCE_AFTER",
+        "CA_TXN_CREATED_AT",
+        "CA_SQLCODE_TEXT",
+        "CA_ERROR_TEXT"
+      ]
+    }
+  },
+  "postMoniBank_POSTTRFC": {
+    "method": "POST",
+    "path": "/transfers",
+    "parameters": {},
+    "body": {
+      "envelope": "MBTRFCA",
+      "fields": {
+        "TF_REQUEST_ID": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "TF_FROM_ACCOUNT": {
+          "type": "string",
+          "maxLength": 13
+        },
+        "TF_TO_ACCOUNT": {
+          "type": "string",
+          "maxLength": 13
+        },
+        "TF_AMOUNT": {
+          "type": "number",
+          "minimum": -9999999999999.99,
+          "maximum": 9999999999999.99
+        },
+        "TF_DETAIL": {
+          "type": "string",
+          "maxLength": 34
+        }
+      }
+    },
+    "response": {
+      "envelope": "MBTRFCA",
+      "fields": [
+        "TF_REQUEST_ID",
+        "TF_RESULT_CODE",
+        "TF_FROM_ACCOUNT",
+        "TF_TO_ACCOUNT",
+        "TF_AMOUNT",
+        "TF_DETAIL",
+        "TF_DEBIT_TXN_ID",
+        "TF_CREDIT_TXN_ID",
+        "TF_CURRENCY",
+        "TF_FROM_BALANCE",
+        "TF_TO_BALANCE",
+        "TF_CREATED_AT",
+        "TF_SQLCODE_TEXT",
+        "TF_ERROR_TEXT"
+      ]
+    }
+  }
+}

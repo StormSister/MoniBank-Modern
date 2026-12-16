@@ -1,0 +1,69 @@
+# z/OS source snapshot
+
+These members are exact copies from the supplied local archive (3 December 2026). They are not verified against the deployed ADCD source. In particular terminal wrappers require synchronization; do not apply the copied wrappers over the working mainframe. Fixed-column files were copied byte-for-byte.
+
+| Relative path | SHA-256 |
+|---|---|
+| `accounts/ACCMAPS.bms` | `94a95db64010ff8b13017ed3acae17f4bba1e02ad74ce32813dfb2396d07891b` |
+| `accounts/ADDACCTC.cbl` | `7db893cfafa1d3cf96168c85083334efb2cc8f78b268157baf3c28b6fd011c44` |
+| `accounts/ADDACUI.cbl` | `24f33e59e902510e01d0cffb32a846eeadc766888ff6457bcfa0e04a540224a3` |
+| `accounts/GETACCTC.cbl` | `821526e9e0c87457711d4e8b0f9b87c070a3345e79617067ec892745f30436ce` |
+| `accounts/LACMAPS.bms` | `5b4f66860521890f8d1d0afe43efb2600365ab8a116427c6ae2b5762ab7d50d7` |
+| `accounts/LISTACC.cbl` | `490cfd38c50f7ed491b381c9e70235d2cbec7be4c028f28b07c46af9080dff41` |
+| `accounts/LISTACUI.cbl` | `2a27073beebdeeb322ae2ef049a3fb9018a11778313822cb03d4dcc651b6b427` |
+| `accounts/MBACCTCA.cpy` | `276d9e9fb4d7fa124e1e7c32a5f3c2a30a3002cfc2ed5d47adbeb610156cb30f` |
+| `accounts/MBLACCCA.cpy` | `aac3ef4066a739cb8b17d325da04e78731e930066f39daa8d43c399ca28d4d08` |
+| `accounts/SETACCTC.cbl` | `b4408ab351af9ea683c0c96846be54fe8d78bae8ae60cd4dc6f098cd7344c374` |
+| `accounts/SETACUI.cbl` | `1b57bfaee02de83dcd06798d2a7efac6e63fb4aa03885af77a2ea9b1f66113c5` |
+| `accounts/SETAMAPS.bms` | `d962ea0541af79f52224792b64c23b87cab850ec8e929a1ca5560da6f4506c6c` |
+| `batch/DAYRPT.cbl` | `2cebb951d6dbbeba19558e407059b1e6904cedd1e973766583dbcf99fcf188a0` |
+| `batch/INTBATCH.cbl` | `435ee4582a8d39b1588767c2eaaa67d5af02a0cc34391c1ee23dcfa5952c1cbd` |
+| `cards/ADDCARDC.cbl` | `b4a4ca93fa7d9566c6df9cfa9c17c0c50ff531c2f943fba10ca5f0c432853d6c` |
+| `cards/ADDCARUI.cbl` | `744c8e020b176c1d01791d65cd203576800d5f5a0489e8cebf23ce47e9b1f913` |
+| `cards/CRDMAPS.bms` | `50dbdfdba0a34c18d0a384156a2f27c3345c73617bfbdd2dacf1e3be86d58de0` |
+| `cards/LCMAPS.bms` | `68aa56f40fae663da69ec9e21fc4b74382332ad9036fa2d44765db7a89053cdd` |
+| `cards/LISTCARC.cbl` | `af0ff1ce900a8e9254618d07334200ba41804fb57faa15913e09be7b2ae325ba` |
+| `cards/LSTCARUI.cbl` | `aa20e042768a7da9bedb6153d9db813251a927bcc6485d7d8a3a8c9a54de130d` |
+| `cards/MBCRDCA.cpy` | `d02357a5cfa2dc803413e834f6871e7f78e962c1d045ea64efd9e635e58227e0` |
+| `cards/MBLCARCA.cpy` | `8cd7930cfc84252afd4ccecc50ade13b504a255c96ad4f3ff11ca3d5fcd6ab20` |
+| `cards/MBSCARCA.cpy` | `b1642f32d5d3876bf177f63d969561e2fe7135dd9a62b9b2c68b68b7c34cb62b` |
+| `cards/SCMAPS.bms` | `2d5d3448a0df47ad727a93a46e486e90e66191da4b53e102eee8d92967cd6202` |
+| `cards/SETCARDC.cbl` | `723f2ca000abf9e6d1239c9b6bfb9f6889163e183cc8a52334d618a1753bd1c3` |
+| `cards/SETCARUI.cbl` | `756e0e769e94ebad0726d9f639e037c35bf590846eb09a412e02a8f8bf40d39d` |
+| `customers/ADDCSTUI.cbl` | `1612015a755a1052d61ef4274216178feb905e17657303d4591458dcda17920b` |
+| `customers/ADDCUSTC.cbl` | `6b2a902b2eda01e2abe78b8548146f232a60955b3bba0f0813588fed1a7e5519` |
+| `customers/ADDMAPS.bms` | `245e5f1f4444475a8f9a6d9bf22b525eab14ff402bb0219a1929954052c4c3b8` |
+| `customers/GETCUSTC.cbl` | `6457794e0ba28d07fcf6b9fde5edaea64ec625047b629ec25709d0d2ef72cdd1` |
+| `customers/GETCUSUI.cbl` | `a245452c8d0529983e5a981d4923e2880b1983fa04bd425bedd7c369f121969a` |
+| `customers/LISTCUSC.cbl` | `2a7f60538dfae3bce64acff3928a3f65228b43f5c4c3933fa8133011b88a1dea` |
+| `customers/LISTMAP.bms` | `c7c521e89a4bf62f41355dfbb0709c67e3f31de482e9b4c1a1eaf997f2302d58` |
+| `customers/LSTCUSUI.CBL` | `84188c32c9691bb42a23b6186ef90faf803daa727957be99640e6c4461187bed` |
+| `customers/MBCUSTCA.cpy` | `80617bca255203e8338b7427286e00aba84a4c8158adb565bf0fabdf6dd137c5` |
+| `customers/MBLISTCA.cpy` | `1587a41dc7ba72d66575a38f724150283245f2f3fa8f0230d83e4217a17c00dc` |
+| `customers/SETCSTUI.cbl` | `9861d7a208221cd82bdc4c414b388f166375245563714bbb67d268cf8584fd46` |
+| `customers/SETCUSTC.cbl` | `59d789dcf1efc8d301f7721d1b45c671fda6ee08a61d52710dd621b1ee5b37e6` |
+| `customers/SETMAPS.bms` | `20ca8a2c2c4d6c3a9461135f44ff979ccac9c6a1d9511568ccffde38819bafcf` |
+| `menu/MBMENU.cbl` | `1181dff733a93220a1fd75ee3f14ae9949c7755ce67d7f8924b4051a80453002` |
+| `menu/MBMENUS.bms` | `dc7ea3530b42c2df414faac51bf148d4aaf99f193818c9283fec39b1a2f79826` |
+| `reports/DRMAPS.bms` | `35f3bdaee8a7fa577014241f4c66597d81a653e0f1b841895984aa1c026a30d7` |
+| `reports/GETDAYRP.cbl` | `7117eafb43435b95d6df3529b7b0ee2d27cb858c03fb5feed9b96439980a58f5` |
+| `reports/GETDRUI.cbl` | `30990c6acb9e8d4f4064efdeb7b10f5602278afd29cf9a526809b4b2f762bec0` |
+| `reports/MBDAYCA.cpy` | `cc343858a0459517067b4d6aace55eb4b1e8544cac2e95b8805a8cf5f112781f` |
+| `statements/GETSTMT.cbl` | `d19544368dfa1ff245cf0745a80a616440c041b12bf5b1abf519612a0971289a` |
+| `statements/MBSTMCA.cpy` | `a6af6d31cd24a84c5553b9817a3071bed34a5d638583f504dec1d47455b197da` |
+| `statements/STMAPS.bms` | `58c8104b72eee021bb14032a9c3b15e65375bc2e24833addfdb62bca704f0d3b` |
+| `statements/STMTUI.cbl` | `abadd352dc89d56a781c9ccef0adb40e370169c36ba9d9cdd78e008b592b4e85` |
+| `transactions/LISTTXNA.cbl` | `cd1a11cc2f2ca48baaceb2f40bc47c0ecb9927dab9008a015e94552dec953a8b` |
+| `transactions/LISTTXNC.cbl` | `b5d1db06e18ceb0bffb5f6fc3e8bd334c22da938597a5bd790b1d51ffb52fee1` |
+| `transactions/LISTTXUI.cbl` | `c445a7876e5bc49e374306867f95e1486fb229352bcff0c1a81786718ded9330` |
+| `transactions/LTXAMPS.bms` | `15ca123e1bf1deca01dee900a40836d266b93825c1ca583e9e3bf6b205fe8ea6` |
+| `transactions/MBATXNCA.cpy` | `9a4288282d56d9b69313569bafacd250d610aca06750914d5877331fb8c42fd8` |
+| `transactions/MBLTXNCA.cpy` | `89b84a4fcdc3f382b8f397b9b73c9e59e95b5713d40a847074805cc06cb37b3a` |
+| `transactions/MBTRFCA.cpy` | `c3115bf756fef8c3f87239a0447118abca1d71d89b81d261397aea3f8c53ac83` |
+| `transactions/MBTXNCA.cpy` | `ba1a50bbc6d2654eb663b63526155a30f42d69f7dc72e8a1cf524d0aefe26d21` |
+| `transactions/POSTTRFC.cbl` | `8950742ca2ccab1f9f05d5405fcc959c003cf0e0d85a15282cb36db76c7cad1e` |
+| `transactions/POSTTRUI.cbl` | `256dd3c6a54e3d0d43419d663652f697cc798e6bd606766aede3fb6dcbc82d44` |
+| `transactions/POSTTXNC.cbl` | `88587f55da8bb50afa7a4c827da5cf41dab1a8801d256ffd52ba0339d8cda9df` |
+| `transactions/POSTTXUI.cbl` | `d915536497da2c59a54d5b04760fd844705ebc144c4e09847e34ca73627dcedb` |
+| `transactions/TRFMAPS.bms` | `0d3cb7f524f8a439d429fc04f530577c815d43bf9217e8619740cdb9a2f490cc` |
+| `transactions/TXNMAPS.bms` | `bea9553857484ce31654c2c3525dc6a23e222ec85178b87bcd5092b4651d1d71` |
