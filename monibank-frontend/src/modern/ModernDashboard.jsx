@@ -28,7 +28,7 @@ const timeText = (date) => date ? date.toLocaleTimeString([], { hour: '2-digit',
 const quickActions = [
   { label: 'New customer', to: '/modern/customers', icon: UserRoundPlus, tone: 'teal' },
   { label: 'Open account', to: '/modern/accounts', icon: Landmark, tone: 'blue' },
-  { label: 'Cash desk', to: '/modern/transactions', icon: Banknote, tone: 'green' },
+  { label: 'Cash Desk', to: '/modern/cash-desk', icon: Banknote, tone: 'green' },
   { label: 'Issue card', to: '/modern/cards', icon: CreditCard, tone: 'violet' },
   { label: 'Transfer', to: '/modern/transfers', icon: ArrowLeftRight, tone: 'gold' },
   { label: 'Statement', to: '/modern/statements', icon: FileText, tone: 'indigo' },

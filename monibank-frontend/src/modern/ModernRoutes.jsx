@@ -11,6 +11,7 @@ export default function ModernRoutes({ integrationEnabled, writesEnabled }) {
     <Route path="customers" element={<ModernResourcePage key="customers" kind="customers" integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} />} />
     <Route path="accounts" element={<ModernResourcePage key="accounts" kind="accounts" integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} />} />
     <Route path="cards" element={<ModernResourcePage key="cards" kind="cards" integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} />} />
+    <Route path="cash-desk" element={<ModernResourcePage key="cash-desk" kind="cash-desk" integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} />} />
     <Route path="transactions" element={<ModernResourcePage key="transactions" kind="transactions" integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} />} />
     <Route path="statements" element={<ModernStatements integrationEnabled={integrationEnabled} />} />
     <Route path="transfers" element={<ModernResourcePage key="transfers" kind="transfers" integrationEnabled={integrationEnabled} writesEnabled={writesEnabled} />} />

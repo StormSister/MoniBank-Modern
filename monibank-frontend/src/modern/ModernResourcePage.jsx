@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw, LockKeyhole } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw, LockKeyhole, Banknote } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button.jsx'
 import Panel from '../components/ui/Panel.jsx'
 import Notice from '../components/ui/Notice.jsx'
@@ -33,10 +34,14 @@ const pages = {
     actions: ['postMoniBank_ADDCARDC', 'patchMoniBank_SETCARDC'],
     columns: ['LC_CARD_ID', 'LC_ACCOUNT_ID', 'LC_MASKED_NUMBER', 'LC_STATUS', 'LC_DAILY_LIMIT'],
   },
+  'cash-desk': {
+    label: 'Cash Desk', description: 'Deposit or withdraw funds from an active account',
+    actions: ['postMoniBank_POSTTXNC'],
+  },
   transactions: {
-    label: 'Transactions', description: 'Cross-account history, deposits and withdrawals',
+    label: 'Transactions', description: 'Cross-account ledger and account transaction history',
     list: 'getMoniBank_LISTTXNA',
-    actions: ['postMoniBank_POSTTXNC', 'getMoniBank_LISTTXNC'],
+    actions: ['getMoniBank_LISTTXNC'],
     columns: ['AT_TXN_ID', 'AT_ACCOUNT_ID', 'AT_TXN_TYPE', 'AT_AMOUNT', 'AT_CURRENCY', 'AT_CREATED_AT'],
   },
   statements: {
@@ -520,14 +525,17 @@ export default function ModernResourcePage({ kind, integrationEnabled, writesEna
   const [refresh, setRefresh] = useState(0)
   // Key on operation avoids retaining data from a different request contract.
   return <div className="mx-auto max-w-[1220px] space-y-5">
-    <div>
-      <p className="text-xs font-medium uppercase tracking-[.16em] text-mb-gold-light">Modern Bank · CICS / Db2</p>
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight text-mb-text">{config.label}</h1>
-      <p className="mt-1 text-sm text-mb-muted">{config.description}</p>
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="text-xs font-medium uppercase tracking-[.16em] text-mb-gold-light">Modern Bank · CICS / Db2</p>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-mb-text">{config.label}</h1>
+        <p className="mt-1 text-sm text-mb-muted">{config.description}</p>
+      </div>
+      {kind === 'transactions' && <Link to="/modern/cash-desk" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-mb-gold bg-mb-gold px-4 py-2 text-sm font-semibold text-mb-ink transition hover:bg-mb-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mb-gold"><Banknote size={18}/> Cash Desk <ArrowRight size={15}/></Link>}
     </div>
     {config.list && integrationEnabled && <ListSection operationId={config.list} columns={config.columns} refresh={refresh} />}
     {!integrationEnabled && <Notice>Modern integration is disabled or the backend is unavailable. Check the backend integration configuration before requesting data.</Notice>}
-    <Panel title={kind === 'transfers' ? 'New transfer' : kind === 'transactions' ? 'Transaction operations' : `${config.label} operations`}
+    <Panel title={kind === 'transfers' ? 'New transfer' : kind === 'cash-desk' ? 'Deposit or withdrawal' : kind === 'transactions' ? 'Account transaction history' : `${config.label} operations`}
       action={config.actions.length > 1 ? <div className="flex min-w-0 max-w-[65%] items-center gap-2">
         <label htmlFor="operation-choice" className="hidden text-xs text-mb-muted sm:block">Action</label>
         <Select id="operation-choice" aria-label="Select operation" className="min-w-0" value={selected} onChange={event => setSelected(event.target.value)}>
