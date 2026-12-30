@@ -1,0 +1,12 @@
+000100     05 CA-REQUEST-ID         PIC X(13).                          00010000
+000200     05 CA-RESULT-CODE        PIC X(4).                           00020000
+000300     05 CA-CUSTOMER-STATUS    PIC X.                              00030000
+000400     05 CA-CUSTOMER-ID        PIC X(13).                          00040000
+000500     05 CA-COUNTRY            PIC X(2).                           00050000
+000600     05 CA-NATIONAL-ID        PIC X(11).                          00060000
+000700     05 CA-FIRST-NAME         PIC X(30).                          00070000
+000800     05 CA-LAST-NAME          PIC X(40).                          00080000
+000900     05 CA-DATE-BIRTH         PIC X(10).                          00090000
+001000     05 CA-CREATED-AT         PIC X(26).                          00100000
+001100     05 CA-SQLCODE-TEXT       PIC X(10).                          00110000
+001200     05 CA-ERROR-TEXT         PIC X(80).                          00120000
