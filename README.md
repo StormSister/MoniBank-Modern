@@ -13,6 +13,7 @@ Instead of replacing the mainframe with a distributed application, I built the b
 The result is a banking application with two independent online interfaces and a mainframe-native batch processing component, all working with the same Db2 data.
 
 - **Modern web application:** [monibank-modern.stormsister.eu](https://monibank-modern.stormsister.eu/)
+- Please ask me for credencials to enter operator panel :) 
 - **Original project:** [MoniBank Legacy](https://github.com/StormSister/MoniBank)
 - **Development blog:** [monibank.stormsister.eu/blog](https://monibank.stormsister.eu/blog/)
 
