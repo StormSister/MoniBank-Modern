@@ -1,0 +1,28 @@
+-- MoniBank Modern | Db2 12 for z/OS | fresh installation only
+-- DOCUMENTATION TEMPLATE ONLY. All statements are commented out.
+-- Review local ownership, authorization policies and BIND OWNER.
+-- If the BIND owner already owns objects, additional object grants
+-- are not required solely to duplicate the owner privileges.
+-- For an independently authorized, dedicated package owner whose
+-- object privileges are missing, the following illustrates the
+-- aggregate table-level rights used by the bound banking programs.
+-- Prefer narrower column-specific UPDATE grants where appropriate.
+-- Replace the placeholder privately; never deploy it literally.
+-- GRANT SELECT, INSERT, UPDATE ON TABLE MBANK.CUSTOMERS TO @BIND_OWNER@;
+-- GRANT SELECT, INSERT, UPDATE ON TABLE MBANK.ACCOUNTS TO @BIND_OWNER@;
+-- GRANT SELECT, INSERT, UPDATE ON TABLE MBANK.CARDS TO @BIND_OWNER@;
+-- GRANT SELECT, INSERT, UPDATE ON TABLE MBANK.DAILY_REPORTS TO @BIND_OWNER@;
+-- GRANT SELECT, INSERT, UPDATE ON TABLE MBANK.INTEREST_STATE TO @BIND_OWNER@;
+-- GRANT SELECT, INSERT ON TABLE MBANK.TRANSACTIONS TO @BIND_OWNER@;
+-- GRANT USAGE ON SEQUENCE MBANK.ACCOUNT_SEQ TO @BIND_OWNER@;
+-- GRANT USAGE ON SEQUENCE MBANK.CARD_SEQ TO @BIND_OWNER@;
+-- GRANT USAGE ON SEQUENCE MBANK.CUSTOMER_SEQ TO @BIND_OWNER@;
+-- GRANT USAGE ON SEQUENCE MBANK.TRANSACTION_SEQ TO @BIND_OWNER@;
+
+-- AFTER BIND, and only when the runtime plan and authorization IDs
+-- have been configured and reviewed, the historically verified model:
+-- GRANT EXECUTE ON PLAN MBANKPLN TO MBKAPIG;
+-- MBKAPIG is a dedicated RACF group; do not grant it direct table
+-- DML privileges or sequence ALTER based on this template.
+-- Separate batch and CICS plan execution requirements must be
+-- established in the target environment.
